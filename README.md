@@ -89,20 +89,12 @@ The results should be like:
 
 <table>
   <tr>
-    <th align="center">Copy-Move</th>
-    <th align="center">Mask</th>
-    <th align="center">Deepfake</th>
-    <th align="center">Mask</th>
-    <th align="center">AI-generation</th>
-    <th align="center">Mask</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="16%"><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="Input image" width="140"></td>
-    <td align="center" valign="top" width="16%"><img src="assets/Flyers_on_a_table_Copy-move_mask.png" alt="Predicted binary mask" width="140"></td>
-    <td align="center" valign="top" width="16%"><img src="assets/A_group_photo.jpg" alt="Input image" width="140"></td>
-    <td align="center" valign="top" width="16%"><img src="assets/A_group_photo_mask.png" alt="Predicted binary mask" width="140"></td>
-    <td align="center" valign="top" width="16%"><img src="assets/A_green_convertible.png" alt="Input image" width="140"></td>
-    <td align="center" valign="top" width="16%"><img src="assets/A_green_convertible_mask.png" alt="Predicted binary mask" width="140"></td>
+    <td align="center" valign="middle" width="16%"><strong>Copy-Move</strong><br><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="Input image" width="140"></td>
+    <td align="center" valign="middle" width="16%"><strong>Mask</strong><br><img src="assets/Flyers_on_a_table_Copy-move_mask.png" alt="Predicted binary mask" width="140"></td>
+    <td align="center" valign="middle" width="16%"><strong>Deepfake</strong><br><img src="assets/A_group_photo.jpg" alt="Input image" width="140"></td>
+    <td align="center" valign="middle" width="16%"><strong>Mask</strong><br><img src="assets/A_group_photo_mask.png" alt="Predicted binary mask" width="140"></td>
+    <td align="center" valign="middle" width="16%"><strong>AI-generation</strong><br><img src="assets/A_green_convertible.png" alt="Input image" width="140"></td>
+    <td align="center" valign="middle" width="16%"><strong>Mask</strong><br><img src="assets/A_green_convertible_mask.png" alt="Predicted binary mask" width="140"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
