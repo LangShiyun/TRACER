@@ -786,7 +786,7 @@ dialog.addEventListener('close', () => {
 });
 
 let copyTimer;
-document.getElementById('copy-citation').addEventListener('click', async () => {
+document.getElementById('copy-citation')?.addEventListener('click', async () => {
   const text = document.getElementById('citation-code').textContent, status = document.getElementById('copy-status');
   try {
     if (navigator.clipboard && isSecureContext) await navigator.clipboard.writeText(text);
