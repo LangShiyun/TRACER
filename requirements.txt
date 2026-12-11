@@ -1,0 +1,14 @@
+--index-url https://pypi.tuna.tsinghua.edu.cn/simple
+--find-links https://download.pytorch.org/whl/cu124/torch/
+--find-links https://download.pytorch.org/whl/cu124/torchvision/
+
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+transformers==4.57.3
+tokenizers==0.22.2
+safetensors==0.5.3
+huggingface-hub==0.36.2
+Jinja2==3.1.6
+numpy==1.26.4
+Pillow==10.1.0
+tqdm==4.67.1
