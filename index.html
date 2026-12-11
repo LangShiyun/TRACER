@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101a">
+  <meta name="description" content="TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection. Research overview, architecture, and visual examples.">
+  <title>TRACER | Dual Evidence Modeling for Generalizable Image Forgery Detection</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#examples">Skip to examples</a>
+  <main>
+    <header class="paper-header" id="top">
+      <div class="hero-collage" aria-hidden="true">
+        <div class="hero-column" style="--column-shift:-27px">
+          <img src="assets/hero/inpainting_07.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:78px;--tile-tilt:-2deg">
+          <img src="assets/hero/face_manipulation_04.jpg" alt="" width="1024" height="683" decoding="async" style="--tile-height:104px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_copy_move_04.jpg" alt="" width="506" height="397" decoding="async" style="--tile-height:84px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/splicing_04.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_face_manipulation_07.jpg" alt="" width="1024" height="768" decoding="async" style="--tile-height:80px;--tile-tilt:0.6deg">
+          <img src="assets/hero/generation_06.png" alt="" width="512" height="512" decoding="async" style="--tile-height:108px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_authentic_casia_07.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:86px;--tile-tilt:1deg">
+          <img src="assets/hero/inpainting_09.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:100px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_authentic_coco_07.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:82px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_authentic_casia_02.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:94px;--tile-tilt:-0.6deg">
+        </div>
+        <div class="hero-column" style="--column-shift:15px">
+          <img src="assets/hero/extra_face_manipulation_06.jpg" alt="" width="1024" height="725" decoding="async" style="--tile-height:84px;--tile-tilt:1.4deg">
+          <img src="assets/hero/generation_04.jpg" alt="" width="768" height="768" decoding="async" style="--tile-height:96px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/authentic_coco_01.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:2.2deg">
+          <img src="assets/hero/generation_08.jpg" alt="" width="512" height="512" decoding="async" style="--tile-height:108px;--tile-tilt:0.6deg">
+          <img src="assets/hero/extra_copy_move_01.jpg" alt="" width="494" height="362" decoding="async" style="--tile-height:86px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_inpainting_03.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:100px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_inpainting_01.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:82px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_face_manipulation_04.jpg" alt="" width="1024" height="680" decoding="async" style="--tile-height:94px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_authentic_coco_02.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:78px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_authentic_coco_05.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:104px;--tile-tilt:2.2deg">
+        </div>
+        <div class="hero-column" style="--column-shift:-12px">
+          <img src="assets/hero/face_manipulation_05.jpg" alt="" width="1024" height="683" decoding="async" style="--tile-height:80px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_authentic_coco_01.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:108px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_authentic_coverage_08.jpg" alt="" width="502" height="520" decoding="async" style="--tile-height:86px;--tile-tilt:0.6deg">
+          <img src="assets/hero/extra_face_manipulation_05.jpg" alt="" width="1024" height="768" decoding="async" style="--tile-height:100px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/copy_move_09.jpg" alt="" width="437" height="514" decoding="async" style="--tile-height:82px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_authentic_coco_04.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:94px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_authentic_coverage_02.jpg" alt="" width="392" height="338" decoding="async" style="--tile-height:78px;--tile-tilt:1.4deg">
+          <img src="assets/hero/inpainting_05.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:104px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/authentic_coco_05.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:84px;--tile-tilt:2.2deg">
+          <img src="assets/hero/copy_move_05.jpg" alt="" width="546" height="524" decoding="async" style="--tile-height:96px;--tile-tilt:0.6deg">
+        </div>
+        <div class="hero-column" style="--column-shift:33px">
+          <img src="assets/hero/extra_authentic_coco_06.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:86px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_face_manipulation_08.jpg" alt="" width="683" height="1024" decoding="async" style="--tile-height:100px;--tile-tilt:0.6deg">
+          <img src="assets/hero/extra_copy_move_05.jpg" alt="" width="472" height="401" decoding="async" style="--tile-height:82px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_authentic_coverage_06.jpg" alt="" width="433" height="313" decoding="async" style="--tile-height:94px;--tile-tilt:1deg">
+          <img src="assets/hero/face_manipulation_07.jpg" alt="" width="683" height="1024" decoding="async" style="--tile-height:78px;--tile-tilt:-2deg">
+          <img src="assets/hero/inpainting_03.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:104px;--tile-tilt:1.4deg">
+          <img src="assets/hero/authentic_coco_02.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:84px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/authentic_coverage_07.jpg" alt="" width="458" height="347" decoding="async" style="--tile-height:96px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_splicing_02.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:0.6deg">
+          <img src="assets/hero/authentic_casia_01.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:108px;--tile-tilt:-1.5deg">
+        </div>
+        <div class="hero-column" style="--column-shift:-38px">
+          <img src="assets/hero/generation_02.jpg" alt="" width="512" height="512" decoding="async" style="--tile-height:82px;--tile-tilt:0.6deg">
+          <img src="assets/hero/face_manipulation_03.jpg" alt="" width="1024" height="429" decoding="async" style="--tile-height:94px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/authentic_coverage_02.jpg" alt="" width="564" height="344" decoding="async" style="--tile-height:78px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_generation_01.jpg" alt="" width="768" height="768" decoding="async" style="--tile-height:104px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_splicing_04.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:84px;--tile-tilt:1.4deg">
+          <img src="assets/hero/generation_05.jpg" alt="" width="768" height="768" decoding="async" style="--tile-height:96px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_generation_08.jpg" alt="" width="768" height="768" decoding="async" style="--tile-height:80px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_splicing_08.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:108px;--tile-tilt:0.6deg">
+          <img src="assets/hero/authentic_casia_11.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:86px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_authentic_casia_04.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:100px;--tile-tilt:1deg">
+        </div>
+        <div class="hero-column" style="--column-shift:10px">
+          <img src="assets/hero/extra_face_manipulation_02.jpg" alt="" width="1024" height="683" decoding="async" style="--tile-height:78px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/authentic_coco_06.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:104px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_authentic_casia_08.jpg" alt="" width="256" height="384" decoding="async" style="--tile-height:84px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_face_manipulation_01.jpg" alt="" width="1024" height="768" decoding="async" style="--tile-height:96px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_authentic_coco_03.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_authentic_casia_05.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:108px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_face_manipulation_03.jpg" alt="" width="1024" height="811" decoding="async" style="--tile-height:86px;--tile-tilt:0.6deg">
+          <img src="assets/hero/copy_move_01.jpg" alt="" width="442" height="308" decoding="async" style="--tile-height:100px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/authentic_casia_07.jpg" alt="" width="256" height="384" decoding="async" style="--tile-height:82px;--tile-tilt:1deg">
+          <img src="assets/hero/authentic_coco_08.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:94px;--tile-tilt:-2deg">
+        </div>
+        <div class="hero-column" style="--column-shift:-22px">
+          <img src="assets/hero/extra_authentic_coverage_07.jpg" alt="" width="437" height="551" decoding="async" style="--tile-height:84px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_splicing_03.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:-2deg">
+          <img src="assets/hero/splicing_08.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:1.4deg">
+          <img src="assets/hero/inpainting_06.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:108px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_copy_move_06.jpg" alt="" width="377" height="319" decoding="async" style="--tile-height:86px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_inpainting_08.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:100px;--tile-tilt:0.6deg">
+          <img src="assets/hero/splicing_03.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:82px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/authentic_casia_05.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:94px;--tile-tilt:1deg">
+          <img src="assets/hero/copy_move_03.jpg" alt="" width="579" height="314" decoding="async" style="--tile-height:78px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_inpainting_02.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:104px;--tile-tilt:1.4deg">
+        </div>
+        <div class="hero-column" style="--column-shift:29px">
+          <img src="assets/hero/inpainting_01.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:-2deg">
+          <img src="assets/hero/authentic_casia_08.jpg" alt="" width="256" height="384" decoding="async" style="--tile-height:108px;--tile-tilt:1.4deg">
+          <img src="assets/hero/splicing_02.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:86px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/authentic_coverage_03.jpg" alt="" width="373" height="454" decoding="async" style="--tile-height:100px;--tile-tilt:2.2deg">
+          <img src="assets/hero/authentic_coco_04.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:82px;--tile-tilt:0.6deg">
+          <img src="assets/hero/extra_copy_move_02.jpg" alt="" width="526" height="434" decoding="async" style="--tile-height:94px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_inpainting_07.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:78px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_authentic_coverage_01.jpg" alt="" width="391" height="486" decoding="async" style="--tile-height:104px;--tile-tilt:-2deg">
+          <img src="assets/hero/authentic_coverage_01.jpg" alt="" width="516" height="476" decoding="async" style="--tile-height:84px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_authentic_casia_06.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:-0.6deg">
+        </div>
+        <div class="hero-column" style="--column-shift:-14px">
+          <img src="assets/hero/face_manipulation_06.jpg" alt="" width="1024" height="733" decoding="async" style="--tile-height:86px;--tile-tilt:1.4deg">
+          <img src="assets/hero/authentic_casia_12.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:100px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/copy_move_02.jpg" alt="" width="270" height="383" decoding="async" style="--tile-height:82px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_generation_02.jpg" alt="" width="512" height="512" decoding="async" style="--tile-height:94px;--tile-tilt:0.6deg">
+          <img src="assets/hero/generation_09.png" alt="" width="512" height="512" decoding="async" style="--tile-height:78px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/authentic_casia_06.jpg" alt="" width="256" height="384" decoding="async" style="--tile-height:104px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_authentic_coverage_05.jpg" alt="" width="324" height="374" decoding="async" style="--tile-height:84px;--tile-tilt:-2deg">
+          <img src="assets/hero/authentic_coco_07.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:1.4deg">
+          <img src="assets/hero/authentic_casia_10.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_authentic_coverage_04.jpg" alt="" width="563" height="408" decoding="async" style="--tile-height:108px;--tile-tilt:2.2deg">
+        </div>
+        <div class="hero-column" style="--column-shift:23px">
+          <img src="assets/hero/extra_splicing_01.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:82px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_generation_03.png" alt="" width="512" height="512" decoding="async" style="--tile-height:94px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_splicing_06.jpg" alt="" width="256" height="384" decoding="async" style="--tile-height:78px;--tile-tilt:0.6deg">
+          <img src="assets/hero/copy_move_07.jpg" alt="" width="526" height="477" decoding="async" style="--tile-height:104px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_generation_07.jpg" alt="" width="512" height="512" decoding="async" style="--tile-height:84px;--tile-tilt:1deg">
+          <img src="assets/hero/inpainting_08.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_copy_move_07.jpg" alt="" width="471" height="254" decoding="async" style="--tile-height:80px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_inpainting_05.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:108px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/authentic_coverage_04.jpg" alt="" width="653" height="490" decoding="async" style="--tile-height:86px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_authentic_casia_01.jpg" alt="" width="256" height="384" decoding="async" style="--tile-height:100px;--tile-tilt:0.6deg">
+        </div>
+        <div class="hero-column" style="--column-shift:-31px">
+          <img src="assets/hero/authentic_casia_04.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:78px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_splicing_07.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:104px;--tile-tilt:0.6deg">
+          <img src="assets/hero/copy_move_06.jpg" alt="" width="484" height="517" decoding="async" style="--tile-height:84px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_inpainting_06.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:1deg">
+          <img src="assets/hero/authentic_casia_03.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:80px;--tile-tilt:-2deg">
+          <img src="assets/hero/extra_generation_04.jpg" alt="" width="512" height="512" decoding="async" style="--tile-height:108px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_inpainting_04.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:86px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/extra_copy_move_08.jpg" alt="" width="486" height="494" decoding="async" style="--tile-height:100px;--tile-tilt:2.2deg">
+          <img src="assets/hero/extra_generation_05.png" alt="" width="512" height="512" decoding="async" style="--tile-height:82px;--tile-tilt:0.6deg">
+          <img src="assets/hero/inpainting_02.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:94px;--tile-tilt:-1.5deg">
+        </div>
+        <div class="hero-column" style="--column-shift:7px">
+          <img src="assets/hero/extra_authentic_coco_08.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:84px;--tile-tilt:0.6deg">
+          <img src="assets/hero/inpainting_04.jpg" alt="" width="256" height="256" decoding="async" style="--tile-height:96px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/extra_copy_move_03.jpg" alt="" width="318" height="282" decoding="async" style="--tile-height:80px;--tile-tilt:1deg">
+          <img src="assets/hero/extra_authentic_coverage_03.jpg" alt="" width="389" height="385" decoding="async" style="--tile-height:108px;--tile-tilt:-2deg">
+          <img src="assets/hero/generation_01.jpg" alt="" width="512" height="512" decoding="async" style="--tile-height:86px;--tile-tilt:1.4deg">
+          <img src="assets/hero/extra_generation_06.png" alt="" width="512" height="512" decoding="async" style="--tile-height:100px;--tile-tilt:-0.6deg">
+          <img src="assets/hero/splicing_01.jpg" alt="" width="384" height="256" decoding="async" style="--tile-height:82px;--tile-tilt:2.2deg">
+          <img src="assets/hero/copy_move_04.jpg" alt="" width="428" height="462" decoding="async" style="--tile-height:94px;--tile-tilt:0.6deg">
+          <img src="assets/hero/face_manipulation_01.jpg" alt="" width="1024" height="705" decoding="async" style="--tile-height:78px;--tile-tilt:-1.5deg">
+          <img src="assets/hero/face_manipulation_08.jpg" alt="" width="1024" height="576" decoding="async" style="--tile-height:104px;--tile-tilt:1deg">
+        </div>
+      </div>
+      <div class="hero-content">
+      <img class="paper-logo" src="assets/logo.png" alt="TRACER owl logo" width="438" height="379">
+      <h1><span class="title-line"><span class="tracer-name">TRACER</span>: Dual Evidence Modeling</span> <span class="title-line">for Generalizable Image Forgery Detection</span></h1>
+      <div class="authors"><a href="https://github.com/LangShiyun" target="_blank" rel="noopener noreferrer">Shiyun Lang</a><a href="https://github.com/guanhaisu" target="_blank" rel="noopener noreferrer">Haisu Guan</a><a href="https://www.yuliang-liu.com/" target="_blank" rel="noopener noreferrer">Yuliang Liu</a></div>
+      <p class="affiliation">Huazhong University of Science and Technology</p>
+      <p class="header-contact"><a href="mailto:shiyunlang@hust.edu.cn">shiyunlang@hust.edu.cn</a></p>
+      <div class="paper-links" aria-label="Research resources">
+        <button class="resource-button pending" disabled aria-label="arXiv, public link not yet available" title="The arXiv link will be added when available"><svg class="arxiv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5 17.5 16 14 21.5M18 2.5 6.5 16 10 21.5M8 3.5l10 12M16 3.5 6 15.5"/></svg><span>arXiv</span></button>
+        <a class="resource-button" href="https://github.com/LangShiyun/TRACER" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.334-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.323 3.301 1.23A11.52 11.52 0 0 1 12 6.098c1.02.005 2.047.138 3.006.404 2.291-1.553 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.628-5.479 5.924.431.372.815 1.102.815 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.696.825.577C20.565 22.092 24 17.597 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Code</span></a>
+        <button class="resource-button pending" disabled aria-label="Model weights, public link not yet available" title="The model download link will be added when available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg><span>Model</span></button>
+      </div>
+      </div>
+    </header>
+
+    <section class="examples wide" id="examples" aria-labelledby="examples-title">
+      <div class="examples-intro"><h2 id="examples-title">For Diverse Forgery Forms</h2></div>
+      <div class="case-filters" role="group" aria-label="Filter examples by forgery type">
+        <button data-filter="all" aria-pressed="true" aria-controls="case-viewport">All examples</button>
+        <button data-filter="splicing" aria-pressed="false" aria-controls="case-viewport">Splicing</button>
+        <button data-filter="copy-move" aria-pressed="false" aria-controls="case-viewport">Copy-move</button>
+        <button data-filter="inpainting" aria-pressed="false" aria-controls="case-viewport">AI-inpainting</button>
+        <button data-filter="deepfake" aria-pressed="false" aria-controls="case-viewport">Deepfake</button>
+        <button data-filter="generation" aria-pressed="false" aria-controls="case-viewport">AI-generation</button>
+        <button data-filter="mixed" aria-pressed="false" aria-controls="case-viewport">Mixed forgery</button>
+        <button data-filter="real" aria-pressed="false" aria-controls="case-viewport">Photograph</button>
+      </div>
+      <div class="case-carousel" id="case-carousel" role="region" aria-roledescription="carousel" aria-label="TRACER prediction examples">
+        <div class="carousel-stage">
+          <button class="carousel-arrow previous" id="previous-case" aria-label="Previous example" aria-controls="case-viewport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-8 7 8 7z"/></svg></button>
+          <div class="case-viewport" id="case-viewport" tabindex="0" aria-label="Image and prediction pairs. Use the left and right arrow keys to browse."><div class="case-track" id="case-track"></div></div>
+          <button class="carousel-arrow next" id="next-case" aria-label="Next example" aria-controls="case-viewport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l8 7-8 7z"/></svg></button>
+        </div>
+        <div class="carousel-pagination">
+          <button id="toggle-autoplay" aria-label="Pause automatic sliding" title="Pause automatic sliding"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg><span class="sr-only">Pause</span></button>
+          <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choose an example"></div>
+          <span id="case-counter" class="sr-only">1 / 7</span><span id="playback-state" class="sr-only">Auto · 5 s</span>
+        </div>
+        <p class="sr-only" id="carousel-announcement" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <noscript><p class="example-note">Enable JavaScript to browse 41 image and prediction pairs, including mixed forgeries and real photographs.</p></noscript>
+    </section>
+
+    <section class="abstract" id="abstract" aria-labelledby="abstract-title">
+      <div class="abstract-inner prose-section">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="prose">
+          <p>Recent advances in image generation and editing have led to increasingly diverse and realistic image forgeries, making reliable detection more challenging. However, existing forensic methods are typically designed for specific forgery forms and rely on type-specific artifacts, such as boundary and noise inconsistencies in locally manipulated images or structural and frequency irregularities in AI-generated images, making them difficult to extend to other forgery scenarios.</p>
+          <p>To address this limitation, we propose <strong>TRACER</strong>, a generalizable image forgery detection framework for diverse forgery forms. Our key insight is that forgery processes introduce anomalous deviations from real-image distributions, which we aim to capture jointly from <strong class="fine-text">fine-grained</strong> and <strong class="logical-text">logical</strong> views. Accordingly, TRACER adopts a dual-stream architecture that models each evidence view with a dedicated stream. To promote their collaboration, <strong>Bidirectional Evidence Sharing</strong> facilitates information exchange between streams, while <strong>Hybrid Layer Interaction</strong> controls where such exchange occurs across feature depths. <strong>Progressive Evidence Training</strong> then gradually activates cross-stream interaction.</p>
+          <p>Across benchmarks covering several forgery scenarios, TRACER achieves state-of-the-art performance, improving average evidence localization mIoU by 8.5% and judgment accuracy by 21.4%. It also reaches 93.6% zero-shot accuracy on synthetic images and videos from recent generators. These results show the potential of dual evidence modeling for accurate and generalizable image forgery detection.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-section wide" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Comparison of image forgery detection frameworks.</h2>
+      <p class="section-lead">Existing methods are typically designed for predefined forgery types and rely on type-specific anomalies.<br class="desktop-break"> TRACER jointly localizes anomaly evidence and performs authenticity assessment across diverse forgery scenarios.</p>
+      <figure class="research-figure"><button class="figure-zoom" aria-haspopup="dialog" data-figure="overview" aria-label="Enlarge the framework comparison"><img src="assets/overview.png" alt="Comparison of conventional forgery-specific methods and TRACER's unified anomaly evidence localization and analysis" width="2200" height="914" loading="lazy"><span class="figure-zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg></span></button></figure>
+    </section>
+
+    <section class="research-section wide" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Dual-stream architecture</h2>
+      <div class="section-lead evidence-streams">
+        <p class="stream-description"><span class="stream-dot fine-dot" aria-hidden="true"></span><span>The <strong class="fine-text">Fine-Grained Evidence Stream</strong> models local forensic cues, including boundary artifacts and texture inconsistencies.</span></p>
+        <p class="stream-description"><span class="stream-dot logical-dot" aria-hidden="true"></span><span>The <strong class="logical-text">Logical Evidence Stream</strong> models semantic cues, including distorted structures and implausible interactions.</span></p>
+      </div>
+      <figure class="research-figure"><button class="figure-zoom" aria-haspopup="dialog" data-figure="framework" aria-label="Enlarge the TRACER architecture"><img src="assets/framework.png" alt="TRACER's fine-grained and logical evidence streams, with Bidirectional Evidence Sharing at selected layers" width="2400" height="1268" loading="lazy"><span class="figure-zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg></span></button></figure>
+      <div class="method-notes">
+        <div><h3>Bidirectional Evidence Sharing</h3><p>Each stream retains its own queries while attending to both its native key-value states and projected key-value states from the other stream. This gives the fine-grained stream broader semantic context and the logical stream localized visual details.</p></div>
+        <div><h3>Hybrid Layer Interaction</h3><p>BES is applied to selected layer pairs distributed across feature depths, with the pairs aligned by relative depth. The remaining layers operate independently, balancing interaction frequency and depth coverage while preserving each stream’s modeling capabilities.</p></div>
+        <div><h3>Progressive Evidence Training</h3><p>Cross-Evidence Gated Alignment gradually increases attention to bridged keys while leaving native-key logits unchanged. Capability Refinement then fine-tunes the model for authenticity judgment and analysis, followed by evidence localization.</p></div>
+      </div>
+    </section>
+
+    <section class="research-section wide main-results" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Experiments</h2>
+      <figure class="research-figure result-table">
+        <figcaption>Forgery Evidence Localization</figcaption>
+        <p class="result-description">We evaluate forgery evidence localization using <strong>mIoU</strong> and <strong>F1</strong>. <strong>Bold</strong> indicates the best performance, and <u>underlined</u> denotes the second-best. For fair comparison, baselines are all trained on the same training data as our method, ensuring a consistent training data setting across all methods.</p>
+        <button class="figure-zoom" aria-haspopup="dialog" data-figure="results/Evidence_localization" data-title="Forgery Evidence Localization" aria-label="Enlarge forgery evidence localization results" title="Click to enlarge">
+          <img src="assets/results/Evidence_localization.png" alt="Main comparison of forgery evidence localization using mIoU and F1 across three forgery scenarios. TRACER averages 0.676 mIoU and 0.563 F1." width="2234" height="862" loading="lazy">
+        <span class="figure-zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg></span></button>
+      </figure>
+      <figure class="research-figure result-table">
+        <figcaption>Authenticity Judgment and Analysis</figcaption>
+        <p class="result-description"><strong>Accuracy</strong> measures authenticity judgment performance, while the <strong>Explanation Quality Score (EQS)</strong> evaluates anomaly analysis. All results are averaged over three independent evaluation runs. - indicates that a model does not support the corresponding capability.</p>
+        <button class="figure-zoom" aria-haspopup="dialog" data-figure="results/Authenticity_judgment_and_analysis" data-title="Authenticity Judgment and Analysis" aria-label="Enlarge authenticity judgment and analysis results" title="Click to enlarge">
+          <img src="assets/results/Authenticity_judgment_and_analysis.png" alt="Main comparison of authenticity judgment and analysis using accuracy and explanation quality across three forgery scenarios and real images." width="2234" height="700" loading="lazy">
+        <span class="figure-zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg></span></button>
+      </figure>
+      <figure class="research-figure result-table result-table-compact">
+        <figcaption>Zero-shot Generalization</figcaption>
+        <p class="result-description">We use <strong>accuracy</strong> to assess model generalization across images and videos from unseen image and video generators.</p>
+        <button class="figure-zoom" aria-haspopup="dialog" data-figure="results/Zero_shot_generalization" data-title="Zero-shot Generalization" aria-label="Enlarge zero-shot generalization results" title="Click to enlarge">
+          <img src="assets/results/Zero_shot_generalization.png" alt="Zero-shot authenticity judgment on unseen image and video generators. TRACER achieves 0.936 average accuracy." width="1128" height="1067" loading="lazy">
+        <span class="figure-zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg></span></button>
+      </figure>
+      <figure class="research-figure result-table feature-response-figure">
+        <figcaption>Dual-stream Spatial Focus</figcaption>
+        <p class="result-description">The <strong class="fine-text">Fine-Grained Evidence Stream</strong> responds strongly along the deer’s boundary and antlers, while the <strong class="logical-text">Logical Evidence Stream</strong> shows broader responses over the deer and the person. These complementary spatial patterns support joint modeling of fine-grained and logical evidence. Each map is independently normalized, with warmer colors indicating stronger positive responses.</p>
+        <button class="figure-zoom" aria-haspopup="dialog" data-figure="results/Feature_responses" data-title="Dual-stream Spatial Focus" aria-label="Enlarge the input, ground truth, and feature response maps" title="Click to enlarge">
+          <img src="assets/results/Feature_responses.png" alt="Input image of a deer in a snowy landscape, its ground-truth mask, and independently normalized intermediate-layer response maps from the fine-grained and logical evidence streams." width="2400" height="536" loading="lazy">
+        <span class="figure-zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg></span></button>
+      </figure>
+    </section>
+
+    <section class="citation prose-section" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <div class="citation-block"><button class="copy-button" id="copy-citation">Copy BibTeX</button><pre><code id="citation-code">@article{lang2026tracer,
+  title={{TRACER}: Dual Evidence Modeling for Generalizable Image Forgery Detection},
+  author={Lang, Shiyun and Guan, Haisu and Liu, Yuliang},
+  journal={arXiv preprint arXiv:xxx},
+  year={xxx},
+  url={https://arxiv.org/abs/xxx}
+}</code></pre></div>
+    </section>
+  </main>
+
+  <dialog id="image-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title">Green plush toys</h2><button id="close-dialog" aria-label="Close image preview">×</button></div><div id="dialog-content"></div></dialog>
+  <div id="copy-status" role="status" aria-live="polite"></div>
+</body>
+</html>
