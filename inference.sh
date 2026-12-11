@@ -8,7 +8,7 @@ cd "${SCRIPT_DIR}"
 # ==================== User configuration ====================
 
 # Model path and device
-MODEL_DIR="./tracer-4b"                  # Model weight.
+MODEL_DIR="./tracer-5b"                  # Model weight.
 DEVICE="cuda:0"                          # e.g. cuda:0 or cuda:1.
 PYTHON_BIN="python"                      
 
