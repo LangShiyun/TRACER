@@ -22,7 +22,7 @@
 
 ## 📢 News
 
-- **[2026.12.12]** 🔥 We have released **TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection**, including the inference code and model weights. Check out the paper. **Training data and training code are coming soon.**
+- **[2026.12.12]** 🔥 We have released **TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection**, including the inference code and model weights. Check out the [paper](). **Training data and training code are coming soon.**
 
 <a id="overview"></a>
 
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 
 ### Download TRACER weights
 
-You can download the TRACER weights from here.
+You can download the TRACER weights from [here]().
 
 ### Inference
 
@@ -89,11 +89,11 @@ The results should be like:
 
 <table>
   <tr>
-    <td align="center" width="16%"><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="Input image" width="140"></td>
+    <td align="center" width="16%"><strong>Copy-Move</strong><br><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="Input image" width="140"></td>
     <td align="center" width="16%"><img src="assets/Flyers_on_a_table_Copy-move_mask.png" alt="Predicted binary mask" width="140"></td>
-    <td align="center" width="16%"><img src="assets/A_group_photo.jpg" alt="Input image" width="140"></td>
+    <td align="center" width="16%"><strong>Deepfake</strong><br><img src="assets/A_group_photo.jpg" alt="Input image" width="140"></td>
     <td align="center" width="16%"><img src="assets/A_group_photo_mask.png" alt="Predicted binary mask" width="140"></td>
-    <td align="center" width="16%"><img src="assets/A_green_convertible.png" alt="Input image" width="140"></td>
+    <td align="center" width="16%"><strong>AI-generation</strong><br><img src="assets/A_green_convertible.png" alt="Input image" width="140"></td>
     <td align="center" width="16%"><img src="assets/A_green_convertible_mask.png" alt="Predicted binary mask" width="140"></td>
   </tr>
   <tr>
