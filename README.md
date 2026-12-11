@@ -12,9 +12,9 @@
   <p>Huazhong University of Science and Technology</p>
 
   <img src="https://img.shields.io/badge/Arxiv-Paper-b31b1b.svg?logo=arXiv" alt="arXiv Paper" title="Paper link coming soon">
-  <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Model-yellow.svg" alt="Hugging Face Model" title="Model download link coming soon">
+  <a href="https://huggingface.co/LangShiyun/tracer-5b"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Model-yellow.svg" alt="Hugging Face Model" title="Model download link coming soon"></a>
   <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Dataset-yellow.svg" alt="Hugging Face Dataset" title="Training data planned for release after paper acceptance">
-  <img src="https://img.shields.io/badge/%F0%9F%8C%8E%20Project_Page-TRACER-blue.svg" alt="TRACER Project Page">
+  <a href="https://langshiyun.github.io/TRACER/"><img src="https://img.shields.io/badge/%F0%9F%8C%8E%20Project_Page-TRACER-blue.svg" alt="TRACER Project Page"></a>
 
 </div>
 
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 
 ### Download TRACER weights
 
-You can download the TRACER weights from [here]().
+You can download the TRACER weights from [here](https://huggingface.co/LangShiyun/tracer-5b).
 
 ### Inference
 
