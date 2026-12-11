@@ -523,7 +523,7 @@ const dots = document.getElementById('carousel-dots');
 const dialog = document.getElementById('image-dialog');
 const content = document.getElementById('dialog-content');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const INTERVAL = 4000;
+const INTERVAL = 2000;
 const visibleCount = 1;
 let activeFilter = 'all';
 let selected = cases.filter(item => item.featured);
@@ -716,7 +716,7 @@ function refreshPlayback() {
   playButton.setAttribute('aria-label', userPaused ? 'Start automatic sliding' : 'Pause automatic sliding');
   playButton.title = playButton.getAttribute('aria-label');
   playButton.querySelector('path').setAttribute('d', userPaused ? 'M7 4l8 6-8 6z' : 'M7 5v10M13 5v10');
-  playbackState.textContent = userPaused ? 'Manual browsing' : (focused || dialog.open) ? 'Paused while reading' : 'Auto · 4 s';
+  playbackState.textContent = userPaused ? 'Manual browsing' : (focused || dialog.open) ? 'Paused while reading' : 'Auto · 2 s';
   if (running) timer = setTimeout(() => move(1, false), INTERVAL);
 }
 playButton.addEventListener('click', () => { userPaused = !userPaused; refreshPlayback(); });
