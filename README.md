@@ -89,17 +89,17 @@ The results should be like:
 
 <table>
   <tr>
-    <td align="center" valign="middle" width="16%"><strong>Copy-Move</strong><br><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="Input image" width="140"></td>
-    <td align="center" valign="middle" width="16%"><strong>Mask</strong><br><img src="assets/Flyers_on_a_table_Copy-move_mask.png" alt="Predicted binary mask" width="140"></td>
-    <td align="center" valign="middle" width="16%"><strong>Deepfake</strong><br><img src="assets/A_group_photo.jpg" alt="Input image" width="140"></td>
-    <td align="center" valign="middle" width="16%"><strong>Mask</strong><br><img src="assets/A_group_photo_mask.png" alt="Predicted binary mask" width="140"></td>
-    <td align="center" valign="middle" width="16%"><strong>AI-generation</strong><br><img src="assets/A_green_convertible.png" alt="Input image" width="140"></td>
-    <td align="center" valign="middle" width="16%"><strong>Mask</strong><br><img src="assets/A_green_convertible_mask.png" alt="Predicted binary mask" width="140"></td>
+    <td align="center" valign="top" width="16%"><strong>Copy-Move</strong><br><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="" width="0" height="140" align="middle"><img src="assets/Flyers_on_a_table_Copy-move.jpg" alt="Input image" width="140" align="middle"></td>
+    <td align="center" valign="top" width="16%"><strong>Mask</strong><br><img src="assets/Flyers_on_a_table_Copy-move_mask.png" alt="" width="0" height="140" align="middle"><img src="assets/Flyers_on_a_table_Copy-move_mask.png" alt="Predicted binary mask" width="140" align="middle"></td>
+    <td align="center" valign="top" width="16%"><strong>Deepfake</strong><br><img src="assets/A_group_photo.jpg" alt="" width="0" height="140" align="middle"><img src="assets/A_group_photo.jpg" alt="Input image" width="140" align="middle"></td>
+    <td align="center" valign="top" width="16%"><strong>Mask</strong><br><img src="assets/A_group_photo_mask.png" alt="" width="0" height="140" align="middle"><img src="assets/A_group_photo_mask.png" alt="Predicted binary mask" width="140" align="middle"></td>
+    <td align="center" valign="top" width="16%"><strong>AI-generation</strong><br><img src="assets/A_green_convertible.png" alt="" width="0" height="140" align="middle"><img src="assets/A_green_convertible.png" alt="Input image" width="140" align="middle"></td>
+    <td align="center" valign="top" width="16%"><strong>Mask</strong><br><img src="assets/A_green_convertible_mask.png" alt="" width="0" height="140" align="middle"><img src="assets/A_green_convertible_mask.png" alt="Predicted binary mask" width="140" align="middle"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
       <b>Diagnosis:</b> forgery<br><br>
-      The right-hand Perth flyer appears to be a pasted copy of the left one, with softer edges and an inconsistent shadow.
+      The right-hand Perth flyer appears to be a pasted copy of the left one, with softer edges and an inconsistent shadow...
     </td>
     <td colspan="2" valign="top">
       <b>Diagnosis:</b> forgery<br><br>
