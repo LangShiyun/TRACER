@@ -22,7 +22,7 @@
 
 ## 📢 News
 
-- **[2026.12.12]** 🔥 We have released **TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection**, including the inference code and model weights. Check out the [paper](). **Training data and training code are coming soon.**
+- **[2026.12.14]** 🔥 We have released **TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection**, including the inference code and model weights. Check out the [paper](). **Training data and training code are coming soon.**
 
 <a id="overview"></a>
 
