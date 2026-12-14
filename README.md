@@ -11,7 +11,7 @@
   </p>
   <p>Huazhong University of Science and Technology</p>
 
-  <img src="https://img.shields.io/badge/Arxiv-Paper-b31b1b.svg?logo=arXiv" alt="arXiv Paper" title="Paper link coming soon">
+  <a href="https://arxiv.org/abs/2612.18922"><img src="https://img.shields.io/badge/Arxiv-Paper-b31b1b.svg?logo=arXiv" alt="arXiv Paper" title="arXiv:2612.18922"></a>
   <a href="https://huggingface.co/LangShiyun/tracer-5b"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Model-yellow.svg" alt="Hugging Face Model" title="Model download link coming soon"></a>
   <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Dataset-yellow.svg" alt="Hugging Face Dataset" title="Training data planned for release after paper acceptance">
   <a href="https://langshiyun.github.io/TRACER/"><img src="https://img.shields.io/badge/%F0%9F%8C%8E%20Project_Page-TRACER-blue.svg" alt="TRACER Project Page"></a>
@@ -22,7 +22,7 @@
 
 ## 📢 News
 
-- **[2026.12.14]** 🔥 We have released **TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection**, including the inference code and model weights. Check out the [paper](). **Training data and training code are coming soon.**
+- **[2026.12.14]** 🔥 We have released **TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection**, including the inference code and model weights. Check out the [paper](https://arxiv.org/abs/2612.18922). **Training data and training code are coming soon.**
 
 <a id="overview"></a>
 
