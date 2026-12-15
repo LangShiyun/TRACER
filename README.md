@@ -116,6 +116,23 @@ The results should be like:
 
 The training code and data will be released after our paper is accepted.
 
+
+## 📖 Citation
+
+If you find TRACER useful in your research, please cite our paper as follows:
+
+```bibtex
+@article{lang2026tracer,
+  title={{TRACER}: Dual Evidence Modeling for Generalizable Image Forgery Detection},
+  author={Lang, Shiyun and Guan, Haisu and Liu, Yuliang},
+  journal={arXiv preprint arXiv:2612.18922},
+  year={2026},
+  url={https://arxiv.org/abs/2612.18922}
+}
+```
+
+
+
 ## 🙏 Acknowledgements
 
 TRACER builds on [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL), [Segment Anything](https://github.com/facebookresearch/segment-anything), and the [ms-swift](https://github.com/modelscope/ms-swift) training framework. We thank their authors and the dataset contributors for making this research possible.
