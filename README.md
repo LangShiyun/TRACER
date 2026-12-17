@@ -15,6 +15,7 @@
   <a href="https://huggingface.co/LangShiyun/tracer-5b"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Model-yellow.svg" alt="Hugging Face Model" title="Model download link coming soon"></a>
   <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Huggingface-Dataset-yellow.svg" alt="Hugging Face Dataset" title="Training data planned for release after paper acceptance">
   <a href="https://langshiyun.github.io/TRACER/"><img src="https://img.shields.io/badge/%F0%9F%8C%8E%20Project_Page-TRACER-blue.svg" alt="TRACER Project Page"></a>
+  <a href="https://mp.weixin.qq.com/s/SZeGGIVk07h-g2j45q25eg"><img src="https://img.shields.io/badge/WeChat%4052CV-000000.svg?logo=wechat&amp;logoColor=07C160" alt="WeChat@52CV" title="我爱计算机视觉 · TRACER 论文解读"></a>
 
 </div>
 
